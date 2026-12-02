@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script type="module" src="js/"></script>
+    <script type="module" src="js/main.js"></script>
     <link rel="stylesheet" href="Styles.css">
     <title>Document</title>
 </head>
@@ -18,7 +18,21 @@
            <button type="button" id="L_Farenheid" data-unid="Farenheid"> F° </button>
         </form>
 
-    
+      <p id="mensaje" class="mensaje" hidden ></p>
+
+    <section id="resultados_busqueda" class="tarjeta" hidden>
+      <h2>Selecciona la ciudad</h2>
+      <ul id="lista_resultados"></ul>
+    </section>
+
+     <section id="clima_actual" class="tarjeta" hidden>
+      <h2 id="nombre_ciduad"></h2>
+      <p id="regiong"></p>
+      <p class="temp"><span id="temperatura"></span></p>
+      <p id="condicion"></p>
+      <p><strong>Viento:</strong> <span id="viento"></span></p>
+      <p><strong>Hora de la medición:</strong> <span id="hora"></span></p>
+    </section>
 
 
     </main>

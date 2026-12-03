@@ -1,0 +1,264 @@
+/**===================================COLORES============================================================*/
+
+:root {
+  --fondo: #8fa0b5;
+  --texto: #1e293b;
+  --texto-suave: #475569;
+  --acento: #3f5f7a;
+  --tarjeta: rgba(255, 255, 255, 0.7);
+  --borde: rgba(255, 255, 255, 0.9);
+  --error: #b42318;
+  --radio: 12px;
+}
+/** ==================================================== Base====================================================================**/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none;
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  color: var(--texto);
+  background-color: var(--fondo);
+  min-height: 100vh;
+}
+
+
+
+/*==========================================================Fondo===============================================================*/
+
+#video-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/**========================================Por encima del fondo===================================================================**/
+.contenedor-arriba {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: grid;
+  gap: 16px;
+}
+/**======================================================TITULO PRINCIPAL========================================================= **/
+
+h1 {
+  text-align: left;
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--texto);
+
+}
+
+
+
+/**=====================================formulario de busqueda======================================================================**/
+
+
+.mensaje {
+  padding: 10px 16px;
+  border-radius: var(--radio);
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.mensaje.error {
+  color: var(--error);
+}
+
+
+.buscar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.buscar input {
+  flex-basis: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+.buscar input::placeholder {
+  color: var(--texto-suave);
+}
+
+.buscar input:focus {
+  outline: 2px solid var(--acento);
+}
+
+.buscar button {
+  flex: none;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--acento);
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.buscar button:hover {
+  opacity: 0.85;
+}
+
+.buscar button[data-unid] {
+  background-color: var(--tarjeta);
+  color: var(--texto);
+}
+
+.buscar button[data-unid].activo {
+  background-color: var(--texto);
+  color: white;
+}
+
+
+
+/**===================================================Tarjetas==============================================================**/
+
+
+.tarjeta {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+
+
+
+/**================================================CLIMA ACTUAL====================================================================**/
+
+#regiong,
+#condicion {
+  color: var(--texto-suave);
+}
+
+.temp {
+  font-size: 4rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--texto);
+}
+
+
+
+/* ===================================Listas (resultados e historial) ======================================== */
+#lista_resultados,
+#lista-historial {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+#lista_resultados li,
+#lista-historial li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.1);
+  cursor: pointer;
+}
+
+#lista_resultados li:last-child,
+#lista-historial li:last-child {
+  border-bottom: none;
+}
+
+#lista_resultados li:hover,
+#lista-historial li:hover {
+  color: var(--acento);
+}
+
+
+/**=========================================ESTILO FILTRAR HISTORIAL==================================================================**/
+
+
+
+#ordenar-historial {
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--texto);
+  font-size: 0.85rem;
+}
+
+label[for="ordenar-historial"] {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+
+
+
+/**=================================================================== RESPONSIVO PC ===========================================**/
+
+@media (width >= 1100px) {
+  .contenedor-arriba {
+    max-width: 1100px;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  h1,
+  .buscar,
+  .mensaje,
+  #resultados_busqueda {
+    grid-column: 1 / -1;
+  }
+
+  .temp {
+    font-size: 5.5rem;
+  }
+}
+
+
+
+/**==============================================RESPONSIVO TABLETS==============================================**/
+@media (width >= 800px) {
+  .app {
+    padding: 48px 32px;
+  }
+
+  .buscar {
+    flex-wrap: nowrap;
+  }
+
+  .buscar input {
+    flex-basis: auto;
+    flex: 1;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .temp {
+    font-size: 4.5rem;
+  }
+}

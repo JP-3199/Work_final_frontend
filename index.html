@@ -8,7 +8,10 @@
     <title>Document</title>
 </head>
 <body>
-    <main class="app">
+     <video id="video-fondo" autoplay muted loop playsinline>
+    <source src="media/64767-510850921_tiny.mp4" type="video/mp4">
+  </video>
+    <main class="contenedor-arriba">
         <h1>Consultar el clima</h1>
 
         <form id="barra-busqueda"  class="buscar">
@@ -21,13 +24,14 @@
       <p id="mensaje" class="mensaje" hidden ></p>
 
     <section id="resultados_busqueda" class="tarjeta" hidden>
-      <h2>Selecciona la ciudad</h2>
+      <h2>ciudad
+      </h2>
       <ul id="lista_resultados"></ul>
     </section>
 
      <section id="clima_actual" class="tarjeta" hidden>
       <h2 id="nombre_ciduad"></h2>
-      <p id="regiong"></p>
+      <p id="region"></p>
       <p class="temp"><span id="temperatura"></span></p>
       <p id="condicion"></p>
       <p><strong>Viento:</strong> <span id="viento"></span></p>

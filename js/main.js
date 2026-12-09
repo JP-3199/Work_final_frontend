@@ -1,9 +1,7 @@
-console.log("main.js cargado");
-
 
 import { buscarCiudades, obtenerClima } from "./api.js";
-import { mostrarMensaje, ocultarMensaje,mostrarClima,mostrarResultados,ocultarResultados,marcarUnidadActiva,mostrarHistorial,} from "./ui.js";
-import { obtenerHistorial, guardarEnHistorial, ordenarHistorial } from "./services.js";
+import { mostrarMensaje, ocultarMensaje, mostrarClima, mostrarResultados, ocultarResultados, marcarUnidadActiva, mostrarHistorial, bloquearBusqueda } from "./ui.js";
+import { obtenerHistorial, guardarEnHistorial, ordenarHistorial, eliminarDeHistorial } from "./services.js";
 
 /* Getters */
 const formulario = document.getElementById("barra-busqueda");
@@ -19,7 +17,8 @@ let ciudadActual = null;
 /*Consultar clima de una ciudad */
 async function consultarClima(ciudad) {
   ocultarResultados();
-  mostrarMensaje("Cargando clima...");
+  mostrarMensaje("Cargando información del clima...");
+  bloquearBusqueda(true);
 
   try {
     const clima = await obtenerClima(ciudad.latitude, ciudad.longitude, unidadActual);
@@ -31,17 +30,21 @@ async function consultarClima(ciudad) {
     ciudadActual = ciudad;
     ocultarMensaje();
   } catch (error) {
-    mostrarMensaje("No se pudo obtener el clima. Revisa tu conexión.", true);
+    mostrarMensaje("No fue posible obtener el clima. Intenta de nuevo.", true);
+  } finally {
+    bloquearBusqueda(false);
   }
 }
-
 /* Crea el historial*/
 function actualizarHistorial() {
   const criterio = selectOrden.value;
   const ordenado = ordenarHistorial(obtenerHistorial(), criterio);
-  mostrarHistorial(ordenado, unidadActual, consultarClima);
-}
 
+  mostrarHistorial(ordenado, unidadActual, consultarClima, (ciudad) => {
+    eliminarDeHistorial(ciudad.id);
+    actualizarHistorial();
+  });
+}
 /*Buscar la ciudad*/
 
 formulario.addEventListener("submit", async (evento) => {
@@ -49,12 +52,13 @@ formulario.addEventListener("submit", async (evento) => {
 
   const nombre = inputCiudad.value.trim();
 
-  if (nombre === "") {
-    mostrarMensaje("Escribe el nombre de una ciudad.", true);
+  if (nombre.length < 2) {
+    mostrarMensaje("Escribe al menos 2 caracteres.", true);
     return;
   }
 
   mostrarMensaje("Buscando...");
+  bloquearBusqueda(true);
 
   try {
     const ciudades = await buscarCiudades(nombre);
@@ -63,18 +67,19 @@ formulario.addEventListener("submit", async (evento) => {
       ocultarResultados();
       mostrarMensaje("No se encontró ninguna ciudad con ese nombre.", true);
     } else if (ciudades.length === 1) {
-      consultarClima(ciudades[0]);
+      await consultarClima(ciudades[0]);
     } else {
       ocultarMensaje();
       mostrarResultados(ciudades, consultarClima);
     }
   } catch (error) {
-    mostrarMensaje("No se pudo buscar la ciudad. Revisa tu conexión.", true);
+    mostrarMensaje("No fue posible buscar la ciudad. Intenta de nuevo.", true);
+  } finally {
+    bloquearBusqueda(false);
   }
 });
 
-
-/* Cambia la unidad de medidad e temperatura*/
+/* */
 botonesUnidad.forEach((boton) => {
   boton.addEventListener("click", () => {
     unidadActual = boton.dataset.unid;

@@ -7,7 +7,7 @@ const listaResultados = document.getElementById("lista_resultados");
 const tarjetaClima = document.getElementById("clima_actual");
 const listaHistorial = document.getElementById("lista-historial");
 const botonesUnidad = document.querySelectorAll("[data-unid]");
-
+const botonBuscar = document.getElementById("buscar_ciudad");
 /* Mensajes */
 export function mostrarMensaje(texto, esError = false) {
   mensaje.textContent = texto;
@@ -66,7 +66,7 @@ export function marcarUnidadActiva(unidad) {
 }
 
 /* Historial */
-export function mostrarHistorial(historial, unidad, alElegir) {
+export function mostrarHistorial(historial, unidad, alElegir, alEliminar) {
   listaHistorial.innerHTML = "";
 
   historial.forEach((ciudad) => {
@@ -78,10 +78,25 @@ export function mostrarHistorial(historial, unidad, alElegir) {
     const temp = document.createElement("span");
     temp.textContent = formatearTemperatura(desdeCelsius(ciudad.temperatura, unidad), unidad);
 
+    const botonEliminar = document.createElement("button");
+    botonEliminar.type = "button";
+    botonEliminar.textContent = "Eliminar";
+    botonEliminar.classList.add("boton-eliminar");
+
+    botonEliminar.addEventListener("click", (evento) => {
+      evento.stopPropagation();
+      alEliminar(ciudad);
+    });
+
     li.appendChild(nombre);
     li.appendChild(temp);
+    li.appendChild(botonEliminar);
     li.addEventListener("click", () => alElegir(ciudad));
 
     listaHistorial.appendChild(li);
   });
+}
+
+export function bloquearBusqueda(bloquear) {
+  botonBuscar.disabled = bloquear;
 }

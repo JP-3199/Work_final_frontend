@@ -3,8 +3,12 @@ import { aCelsius } from "./utils.js";
 
 /* Trae el localstorage*/
 export function obtenerHistorial() {
-  const guardado = localStorage.getItem(CLAVE_HISTORIAL);
-  return guardado ? JSON.parse(guardado) : [];
+  try {
+    const historial = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL));
+    return Array.isArray(historial) ? historial.filter((item) => item && item.name) : [];
+  } catch (error) {
+    return [];
+  }
 }
 
 /*Historial */
@@ -37,4 +41,9 @@ export function ordenarHistorial(historial, criterio) {
   }
 
   return copia;
+}
+
+export function eliminarDeHistorial(id) {
+  const historial = obtenerHistorial().filter((item) => item.id !== id);
+  localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
 }

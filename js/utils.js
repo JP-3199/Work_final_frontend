@@ -38,3 +38,15 @@ export function formatearTemperatura(valor, unidad){
   const simbolo = unidad === "fahrenheit" ? "°F" : "°C"
    return `${Math.round(valor)}${simbolo}`
 }
+
+/* Guarda el locastorage el celcius*/
+
+export function aCelsius (valor,unidad){
+
+    return unidad === "fahrenheit" ? (valor - 32) * 5 / 9 : valor;
+}
+
+
+export function desdeCelsius (valor, unidad){
+  return unidad === "fahrenheit" ? valor * 9 / 5 + 32 : valor;
+}

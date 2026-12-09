@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="js/main.js"></script>
     <link rel="stylesheet" href="Styles.css">
-    <title>Document</title>
+    <title>Climate</title>
 </head>
 <body>
      <video id="video-fondo" autoplay muted loop playsinline>
@@ -17,21 +17,21 @@
         <form id="barra-busqueda"  class="buscar">
            <input type="text" id="insertar-cuidad" placeholder="Busca una ciudad">
            <button type="submit" id="buscar_ciudad"> Buscar </button>
-           <button type="button" id="L_Celcius" data-unid="Celcius"> C° </button>
-           <button type="button" id="L_Farenheid" data-unid="Farenheid"> F° </button>
+           <button type="button" id="L_Celcius" data-unid="celsius" class="activo">°C</button>
+           <button type="button" id="L_Farenheid" data-unid="fahrenheit">°F</button>
         </form>
 
       <p id="mensaje" class="mensaje" hidden ></p>
 
     <section id="resultados_busqueda" class="tarjeta" hidden>
-      <h2>ciudad
+      <h2>Ciudades Disponibles:
       </h2>
       <ul id="lista_resultados"></ul>
     </section>
 
      <section id="clima_actual" class="tarjeta" hidden>
       <h2 id="nombre_ciduad"></h2>
-      <p id="region"></p>
+      <p id="regiong"></p>
       <p class="temp"><span id="temperatura"></span></p>
       <p id="condicion"></p>
       <p><strong>Viento:</strong> <span id="viento"></span></p>
